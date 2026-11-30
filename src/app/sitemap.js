@@ -111,6 +111,16 @@ export default async function sitemap() {
     "chain-hoists/ldc-q-quadro-chain-hoist",
     "chain-hoists/trolleys-dc-chain-hoists",
     "chain-hoists/ddc-articulated-trolley",
+
+    // OTHER PRODUCTS
+    "portal-cranes",
+    "motorized-transfer-carts",
+
+    // DRIVES
+    "drives",
+    "drives/motors",
+    "drives/geared-motors",
+    "drives/wheel-range",
   ];
 
   // STATIC URLS
