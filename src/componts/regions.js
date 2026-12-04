@@ -49,12 +49,12 @@ export default function Regions() {
   return (
     <div className="section bg-gray-100">
       <Container maxWidth="xl">
-        <div className="grid grid-cols-12 gap-8 items-end mb-10">
-          <h2 className="col-span-12 lg:col-span-5 text-3xl md:text-4xl font-bold text-slate-800 leading-tight">
+        <div className="text-center max-w-4xl mx-auto mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 leading-tight mb-4">
             EOT Crane Manufacturers{" "}
             <span className="text-blue-700">Across India</span>
           </h2>
-          <p className="col-span-12 lg:col-span-7 text-slate-600 lg:border-l-4 lg:border-[#E3BC17] lg:pl-6">
+          <p className="text-slate-600">
             From our manufacturing base in Faridabad, Timeskrane supplies,
             installs and services EOT cranes for factories across India, from
             Punjab and Rajasthan to Gujarat, Maharashtra, Karnataka, Tamil Nadu
@@ -126,16 +126,19 @@ export default function Regions() {
           </div>
         </div>
 
-        <p className="mt-6 text-slate-600">
-          Planning a budget? Read our{" "}
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white border-l-4 border-[#E3BC17] shadow-sm px-6 py-4">
+          <p className="text-slate-600">
+            <span className="font-bold text-[#091B3C]">Planning a budget?</span>{" "}
+            Read our guide to EOT crane costs by capacity.
+          </p>
           <Link
             href="/blog/eot-crane-price-in-india-2026-complete-cost-guide-by-capacity"
-            className="text-blue-700 font-semibold underline hover:text-blue-800"
+            className="group inline-flex items-center gap-1 shrink-0 font-bold text-blue-700 hover:text-blue-800"
           >
             EOT crane price in India 2026 guide
+            <FiChevronRight className="text-xl transition-transform group-hover:translate-x-1" />
           </Link>
-          .
-        </p>
+        </div>
       </Container>
     </div>
   );
