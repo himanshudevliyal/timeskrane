@@ -6,6 +6,8 @@ import Footer from "@/componts/footer";
 import ServiceCards from "@/componts/services";
 import GridGallery from "@/componts/gallery";
 import About from "@/componts/about";
+import Regions from "@/componts/regions";
+import Intro from "@/componts/intro";
 import Script from "next/script";
 
 export const metadata = {
@@ -164,10 +166,13 @@ export default function Home() {
       </Script>
       <Navbar></Navbar>
       <SlickSlider></SlickSlider>
+      <Intro />
       <About></About>
       <UniqueFeatures />
       <CardsSection />
       <ServiceCards></ServiceCards>
+
+      <Regions />
 
       <GridGallery></GridGallery>
       <Footer />

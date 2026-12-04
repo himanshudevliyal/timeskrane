@@ -44,12 +44,12 @@ export function Breadcrumb({
               {item.isCurrent ? (
                 <span className="text-[#F4CC07] font-medium">{item.label}</span>
               ) : (
-                <a
+                <Link
                   href={item.href}
                   className="hover:text-[#f4cd07d7] text-lg transition-colors"
                 >
                   {item.label}
-                </a>
+                </Link>
               )}
             </React.Fragment>
           ))}

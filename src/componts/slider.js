@@ -117,7 +117,7 @@ export default function SlickSlider() {
       <div className="contaneir">
         <div className="absolute inset-0 bg-black/40" />
         <div className="absolute top-30 left-0 p-8 text-white z-10 max-w-md">
-          <h2 className="text-2xl lg:text-6xl font-bold"> {slide.title}</h2>
+          <div className="text-2xl lg:text-6xl font-bold"> {slide.title}</div>
           <p className="text-2xl mt-2">{slide.subtitle}</p>
           <a href="#products" className="flex rounded-sm mt-4 items-center  btn">
             <span className="shadow-lg items-center  bg-blue-700 hover:bg-blue-800 text-white font-bold  px-4 py-2 ">

@@ -277,8 +277,8 @@ export default function Navbar() {
             <div className="flex pl-2 justify-center items-center">
               <Image
                 src="/img/logo.png"
-                width={320}
-                height={68}
+                width={250}
+                height={53}
                 priority
                 alt="Logo"
                 className="ml-7 bg-white rounded-sm transform scale-120"
