@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Container from "@mui/material/Container";
 import Image from "next/image";
 // components/OffsetGearedMotors.js
@@ -773,7 +774,7 @@ export default function OffsetGearedMotors({ params }) {
   const productData = data.find((item) => item.slug === slug);
 
   if (!productData) {
-    return <p className="text-center py-10 text-red-600">Item not found</p>;
+    notFound();
   }
   return (
     <>

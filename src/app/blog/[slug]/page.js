@@ -5,6 +5,7 @@ import BlogContent from "./components/BlogContent.js";
 import BlogTOC from "./components/BlogTOC.js";
 
 import axios from "axios";
+import { notFound } from "next/navigation";
 
 import {
   extractHeadings,
@@ -41,6 +42,12 @@ export async function getRecentBlogs(currentSlug) {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const data = await getBlog(slug);
+  if (!data) {
+    return {
+      title: "Page Not Found",
+      description: "The page you are looking for does not exist.",
+    };
+  }
   return {
     title: data?.meta_title ? data?.meta_title : data?.title,
     description: data?.meta_description,
@@ -57,14 +64,22 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// Returns null when the blog does not exist (API 404) instead of throwing,
+// so a wrong URL shows the 404 page rather than a server error.
 const getBlog = async (slug) => {
-  const { data } = await axios.get(`${baseUrl}/blogs/get-by-slug/${slug}`);
-  return data.data;
+  try {
+    const { data } = await axios.get(`${baseUrl}/blogs/get-by-slug/${slug}`);
+    return data?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching blog:", error?.response?.status, slug);
+    return null;
+  }
 };
 
 export default async function BlogPage({ params }) {
   const { slug } = await params;
   const blog = await getBlog(slug);
+  if (!blog) notFound();
   const recentBlogs = await getRecentBlogs(slug);
   const headings = extractHeadings(blog.content);
   const content = addIdsToHeadings(blog.content, headings);

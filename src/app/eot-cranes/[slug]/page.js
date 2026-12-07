@@ -1,4 +1,5 @@
 import eotCranesData from "@/app/apis/eot-cranes";
+import { notFound } from "next/navigation";
 import EotCranesComponent from "./_components/eot-cranes";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -38,7 +39,7 @@ export default async function Page({ params }) {
   const item = eotCranesData.find((val) => val.slug === slug);
 
   if (!item) {
-    return <div className="text-center py-20">Item Not Found</div>;
+    notFound();
   }
 
   return <EotCranesComponent selectedItem={item} />;

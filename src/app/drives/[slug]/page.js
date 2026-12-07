@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { use } from "react"; // Import React.use to handle promise unwrapping
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
@@ -212,7 +213,7 @@ export default function ProductPage({ params }) {
   const selectedItem = allCards.find((item) => item.slug === slug);
 
   if (!selectedItem) {
-    return <p className="text-center py-10 text-red-600">Item not found</p>;
+    notFound();
   }
 
   return (
