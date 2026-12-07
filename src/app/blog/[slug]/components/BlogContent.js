@@ -1,14 +1,16 @@
 import BlogHero from "./blog-hero";
 
-export default function BlogContent({ title, content, img, className }) {
+export default function BlogContent({ content, img, className }) {
   return (
     <div className={` ${className}`}>
       {" "}
       <BlogHero img={img} />
       <div className="rounded-xl bg-white p-8 shadow-lg lg:col-span-2">
+        {/* Title removed: it is already the page h1 in the Breadcrumb banner,
+            so repeating it here duplicated the heading.
         <h2 className="mb-6 text-2xl font-bold text-slate-900 md:text-4xl">
           {title}
-        </h2>
+        </h2> */}
         <div
           dangerouslySetInnerHTML={{ __html: content }}
           className="

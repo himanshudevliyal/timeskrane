@@ -93,7 +93,7 @@ export default async function BlogPage({ params }) {
             />
 
             <BlogContent
-              title={blog.title}
+              // title={blog.title}
               content={content}
               img={blog.pictures[0]}
               className="order-1 lg:order-2 lg:col-span-6"
